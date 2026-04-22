@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #050505;
+  --color-foreground: #ffffff;
+  --color-neon-blue: #00f3ff;
+  --color-neon-purple: #bc13fe;
+  --color-neon-pink: #ff00ff;
+  --color-neon-cyan: #00ffff;
+  --color-neon-green: #39ff14;
+  --color-neon-yellow: #fff01f;
+  --color-neon-red: #ff3131;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #050505;
+  --foreground: #ffffff;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.neon-border {
+  border: 1px solid var(--color-neon-blue);
+  box-shadow: 0 0 10px var(--color-neon-blue), inset 0 0 5px var(--color-neon-blue);
+}
+
+.neon-text {
+  text-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
+}
+
+@keyframes drop-glow {
+  0% { box-shadow: 0 0 5px currentColor; }
+  50% { box-shadow: 0 0 20px currentColor; }
+  100% { box-shadow: 0 0 5px currentColor; }
+}
+
+.block-glow {
+  animation: drop-glow 2s infinite alternate;
+}
+
+/* Tetris Colors - High Contrast */
+.shape-I { background-color: #00ffff; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 0 10px rgba(0, 255, 255, 0.4); }
+.shape-J { background-color: #3b82f6; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 0 10px rgba(59, 130, 246, 0.4); }
+.shape-L { background-color: #f97316; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 0 10px rgba(249, 115, 22, 0.4); }
+.shape-O { background-color: #eab308; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 0 10px rgba(234, 179, 8, 0.4); }
+.shape-S { background-color: #22c55e; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 0 10px rgba(34, 197, 94, 0.4); }
+.shape-T { background-color: #a855f7; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 0 10px rgba(168, 85, 247, 0.4); }
+.shape-Z { background-color: #ef4444; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 0 10px rgba(239, 68, 68, 0.4); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out forwards;
 }
